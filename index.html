@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>スタッフ募集｜うさちゃんクリーニング 青森工場（青森県青森市）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5468;
+    --navy: #16203a;
+    --paper: #f7fafc;
+    --line: rgba(26, 34, 56, 0.12);
+    --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --gothic: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--gothic);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  br.sp { display: none; }
+
+  /* ---------- FV ---------- */
+  .fv {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    background: url("images/fv.jpg") center / cover no-repeat;
+    overflow: hidden;
+  }
+  .fv-brand {
+    position: absolute;
+    top: 56px; left: 28px;
+    writing-mode: vertical-rl;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    z-index: 2;
+  }
+  .fv-brand span { display: block; margin-top: 1.2em; }
+  .fv-copy {
+    position: absolute;
+    top: 80px; left: 12%;
+    bottom: 80px;
+    writing-mode: vertical-rl;
+    font-family: var(--mincho);
+    font-size: clamp(26px, min(3.4vw, 5.2vh), 44px);
+    font-weight: 400;
+    line-height: 2.1;
+    letter-spacing: 0.2em;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .fv-intro {
+    position: absolute;
+    right: 2%; bottom: 150px;
+    font-size: 14px;
+    line-height: 2.2;
+    letter-spacing: 0.06em;
+    color: #fff;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.7);
+    z-index: 2;
+    white-space: nowrap;
+    text-align: right;
+  }
+  .fv-cta {
+    position: absolute;
+    right: 2%; bottom: 60px;
+    z-index: 2;
+  }
+
+  /* ---------- Button ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 240px;
+    padding: 18px 36px;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--gothic);
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    border: 1px solid var(--navy);
+    border-radius: 0;
+    transition: background-color .5s ease, color .5s ease, transform .5s ease, box-shadow .5s ease;
+  }
+  .btn:hover {
+    background: transparent;
+    color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(22, 32, 58, 0.14);
+  }
+  .btn:active { transform: translateY(-1px); }
+  .btn.light { background: transparent; color: var(--navy); }
+  .btn.light:hover { background: var(--navy); color: #fff; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 160px 0; }
+  .wrap { width: min(1080px, 88%); margin: 0 auto; }
+  .sec-label {
+    font-family: var(--mincho);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .sec-title {
+    font-family: var(--mincho);
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: 0.12em;
+    margin-bottom: 36px;
+  }
+  .sec-text { font-size: 15px; line-height: 2.2; color: var(--ink-soft); }
+  .sec-text + .sec-text { margin-top: 1.4em; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 96px;
+    align-items: center;
+  }
+  /* 画像と文章を左右交互に配置 */
+  .row.img-left { grid-template-columns: 0.9fr 1.1fr; }
+  .row.img-left .row-img { order: 1; }
+  .row.img-left .row-body { order: 2; }
+  .row-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .alt { background: #fff; }
+
+  /* Points */
+  .points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; margin-top: 8px; }
+  .point { border-top: 1px solid var(--line); padding-top: 20px; }
+  .point h3 {
+    font-family: var(--mincho);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .point p { font-size: 14px; color: var(--ink-soft); line-height: 2; }
+
+  /* Flow */
+  .flow { list-style: none; display: grid; gap: 24px; }
+  .flow li { border-top: 1px solid var(--line); padding-top: 20px; }
+  .flow .num {
+    font-family: var(--mincho);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .flow h3 {
+    font-family: var(--mincho);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .flow p { font-size: 14px; color: var(--ink-soft); line-height: 2; }
+
+  /* Job table */
+  .job { max-width: 880px; margin: 0 auto; border-top: 1px solid var(--line); padding-top: 34px; }
+  .job-title {
+    font-family: var(--mincho);
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .job-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .job-table th, .job-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .job-table th { width: 22%; color: var(--ink-soft); white-space: nowrap; }
+  .tags { margin-top: 18px; font-size: 13px; color: var(--ink-soft); }
+  .job-map { max-width: 880px; margin: 32px auto 0; }
+  .job-map iframe {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    display: block;
+    filter: grayscale(20%) contrast(95%);
+  }
+  .map-btn-wrap { margin-top: 20px; text-align: center; }
+
+  /* Proposal (centered) */
+  .center { text-align: center; }
+  .center .sec-title, .center .sec-label { text-align: center; }
+  .center .sec-text { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .proposal-box {
+    margin: 48px auto 0;
+    max-width: 760px;
+    padding: 48px 56px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .proposal-box h3 {
+    font-family: var(--mincho);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin-bottom: 18px;
+    line-height: 1.9;
+  }
+  .proposal-box p { font-size: 15px; color: var(--ink-soft); line-height: 2.1; }
+
+  /* Contact */
+  .contact { background: #fff; text-align: center; }
+  .contact .sec-title, .contact .sec-label { text-align: center; }
+  .tel {
+    font-family: var(--mincho);
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: 0.12em;
+    margin: 8px 0 6px;
+    color: var(--navy);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .hours { font-size: 14px; color: var(--ink-soft); margin-bottom: 40px; }
+  .contact-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  footer {
+    padding: 56px 0 48px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 2.2;
+  }
+  footer .brand { font-family: var(--mincho); letter-spacing: 0.2em; color: var(--ink); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    section { padding: 110px 0; }
+    .row, .row.img-left { grid-template-columns: 1fr; gap: 48px; }
+    .row.img-left .row-img, .row.img-left .row-body { order: initial; }
+    .proposal-box { padding: 36px 28px; }
+  }
+  @media (max-width: 640px) {
+    br.sp { display: inline; }
+    .fv-brand { top: 36px; left: 16px; font-size: 10px; }
+    .fv-copy {
+      top: 96px; bottom: auto; left: auto; right: 22%;
+      font-size: 24px; line-height: 2; justify-content: flex-start;
+    }
+    .fv-intro {
+      left: 7%; right: auto; bottom: 150px;
+      font-size: 12px; line-height: 2.1;
+      white-space: normal;
+    }
+    .fv-cta { right: 7%; left: auto; bottom: 48px; }
+    .fv-cta .btn { min-width: 180px; padding: 14px 20px; font-size: 13px; }
+    .points { grid-template-columns: 1fr; }
+    .job-table th { width: 32%; white-space: normal; }
+    .btn { min-width: 0; width: 100%; }
+    .fv-cta .btn { width: auto; }
+    .contact-btns .btn { width: 100%; }
+    .job-map iframe { height: 280px; }
+    .wrap { width: 90%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FV -->
+<section class="fv" id="top" style="padding:0;">
+  <div class="fv-brand">
+    スタッフ募集<span>うさちゃんクリーニング 青森工場</span>
+  </div>
+
+  <h1 class="fv-copy">清潔な毎日を、<br>一緒に支えませんか。</h1>
+
+  <p class="fv-intro">
+    未経験の方も歓迎です。<br>
+    先輩がマンツーマンで丁寧に教えます。<br>
+    週5日・1日8時間以上の契約社員です。
+  </p>
+
+  <div class="fv-cta">
+    <a class="btn" href="#jobs">募集内容を見る</a>
+  </div>
+</section>
+
+<!-- Feature 1 : 文章左 / 画像右 -->
+<section>
+  <div class="wrap">
+    <div class="row reveal">
+      <div class="row-body">
+        <p class="sec-label">WORK</p>
+        <h2 class="sec-title">クリーニングの知識は<br>必要ありません</h2>
+        <p class="sec-text">クリーニング店の受付・受渡接客、品物の点検、レジ操作、店舗管理などを担当していただきます。</p>
+        <p class="sec-text">先輩がマンツーマンで仕事を丁寧に教えます。自分のペースで覚えていただけます。</p>
+      </div>
+      <div class="row-img">
+        <img src="images/01.jpg" alt="業務のイメージ">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 2 : 画像左 / 文章右 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="row img-left reveal">
+      <div class="row-body">
+        <p class="sec-label">BENEFITS</p>
+        <h2 class="sec-title">働きやすい<br>待遇と福利厚生</h2>
+        <div class="points">
+          <div class="point">
+            <h3>社会保険完備</h3>
+            <p>健康保険・厚生年金・雇用保険・労災保険に加入します。</p>
+          </div>
+          <div class="point">
+            <h3>年間休日112日</h3>
+            <p>会社カレンダーによる休日です。</p>
+          </div>
+          <div class="point">
+            <h3>研修・社員登用</h3>
+            <p>研修制度があり、社員登用の機会もあります。</p>
+          </div>
+          <div class="point">
+            <h3>交通費・制服</h3>
+            <p>交通費は規定に基づき上限内で一部支給。制服貸与、社員割引、バイク・車通勤OK。</p>
+          </div>
+        </div>
+      </div>
+      <div class="row-img">
+        <img src="images/02.jpg" alt="工場のイメージ">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Jobs (求人情報 + 真下にマップ) -->
+<section id="jobs">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center; margin-bottom:64px;">
+      <p class="sec-label">OPEN POSITION</p>
+      <h2 class="sec-title">募集内容</h2>
+    </div>
+
+    <div class="job reveal">
+      <h3 class="job-title">【契約社員】クリーニング工場／事務<br>うさちゃんクリーニング 青森工場</h3>
+      <table class="job-table">
+        <tr><th>仕事内容</th><td>クリーニング店受付、工場事務<br>・クリーニング店の受渡接客業務、品物の点検　・レジ操作、店舗管理<br>・各店から集金された売上金の確認、入金作業　・マネージャーのサポート業務<br>・工場従業員の勤怠集計<br>※店舗受付業務がある場合、管轄店舗での勤務もあります。</td></tr>
+        <tr><th>給与</th><td>月給210,500円（固定残業代を含む）<br>固定残業代：20時間分 27,300円（超過分は別途支給）<br>支払い方法：月1回</td></tr>
+        <tr><th>交通費</th><td>規定に基づき上限内で一部支給</td></tr>
+        <tr><th>試用期間</th><td>1カ月（給与・シフトは通常期間と同条件）</td></tr>
+        <tr><th>勤務地</th><td>〒030-0964　青森県青森市南佃1-19-25<br>うさちゃんクリーニング 青森工場</td></tr>
+        <tr><th>アクセス</th><td>青い森鉄道 東青森駅 徒歩13分<br>青い森鉄道 小柳駅 車5分／筒井駅 車6分／矢田前駅 車10分<br>奥羽本線 青森駅 車15分</td></tr>
+        <tr><th>勤務期間</th><td>長期（3ヶ月以上）</td></tr>
+        <tr><th>勤務形態・時間</th><td>変形労働時間制　週5日、1日8時間以上<br>7:30〜20:00（状況により変更あり）</td></tr>
+        <tr><th>休日</th><td>年間休日112日（会社カレンダーによる）<br>月8〜12日休み</td></tr>
+        <tr><th>応募資格</th><td>普通自動車運転免許必須（AT限定可）<br>職種・業界未経験者歓迎、学歴・経験・年齢不問</td></tr>
+        <tr><th>社会保険</th><td>健康保険・厚生年金・雇用保険・労災保険</td></tr>
+        <tr><th>応募方法</th><td>下記の「応募する」ボタンよりご応募ください。<br>エントリー後、会社から連絡します。</td></tr>
+      </table>
+    </div>
+
+    <div class="job-map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.7260580342263!2d140.77879997553703!3d40.8120132314879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f9b9e485579afd7%3A0x85205a18157e6727!2z44GG44GV44Gh44KD44KT44Kv44Oq44O844OL44Oz44KwIOmdkuajruW6lw!5e0!3m2!1sja!2sjp!4v1797313572727!5m2!1sja!2sjp"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="うさちゃんクリーニング 青森工場の地図"></iframe>
+      <div class="map-btn-wrap">
+        <a class="btn light" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E5%8D%97%E4%BD%8F1-19-25" target="_blank" rel="noopener">地図を開く</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Apply : 文章左 / 画像右 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="row reveal">
+      <div class="row-body">
+        <p class="sec-label">APPLY</p>
+        <h2 class="sec-title">応募の流れ</h2>
+        <ul class="flow">
+          <li>
+            <span class="num">STEP 01</span>
+            <h3>求人ページから応募</h3>
+            <p>「応募する」ボタンより応募してください。</p>
+          </li>
+          <li>
+            <span class="num">STEP 02</span>
+            <h3>会社からの連絡</h3>
+            <p>エントリー後、会社から連絡します。</p>
+          </li>
+          <li>
+            <span class="num">STEP 03</span>
+            <h3>試用期間1カ月</h3>
+            <p>試用期間は1カ月です。</p>
+          </li>
+        </ul>
+      </div>
+      <div class="row-img">
+        <img src="images/03.jpg" alt="店舗のイメージ">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="apply">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-label">APPLY NOW</p>
+      <h2 class="sec-title">ご応募はこちら</h2>
+      <p class="sec-text">求人ページの「応募する」ボタンからご応募いただけます。</p>
+      <div class="contact-btns" style="margin-top:32px;">
+        <a class="btn" href="https://royal-network-saiyo.jp/job/-/info/detail/M0045968" target="_blank" rel="noopener">応募する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="brand">うさちゃんクリーニング 青森工場</p>
+  <p>〒030-0964 青森県青森市南佃1-19-25</p>
+  <p>© ROYAL NETWORK</p>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+</script>
+</body>
+</html>
